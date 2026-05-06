@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Portfolio | Nicholas Jayner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #6B1A2B;
+    --maroon-dark: #4A1020;
+    --gold: #C89B2A;
+    --gold-light: #E5BC55;
+    --gold-pale: #F7EFD5;
+    --white: #FFFFFF;
+    --off-white: #F9F7F3;
+    --text-dark: #1A1A1A;
+    --text-mid: #444444;
+    --text-light: #777777;
+    --border: #E2DDD5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--text-dark);
+    background: var(--off-white);
+    line-height: 1.7;
+  }
+
+  nav {
+    background: var(--maroon-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .page-header {
+    background: var(--maroon);
+    color: white;
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .page-header .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+  }
+
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 2.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--maroon);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .back-link:hover { color: var(--gold); }
+
+  /* DOMAIN SECTIONS */
+  .domain-section {
+    margin-bottom: 3.5rem;
+  }
+
+  .domain-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--gold-pale);
+  }
+  .domain-badge {
+    background: var(--maroon);
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .domain-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--maroon);
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* ENTRY CARDS */
+  .entry-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.25rem;
+  }
+  .entry-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--maroon);
+    margin-bottom: 0.6rem;
+  }
+  .entry-card p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  .placeholder-notice {
+    display: inline-block;
+    background: #FFF3CD;
+    color: #856404;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  footer {
+    background: var(--maroon-dark);
+    border-top: 3px solid var(--gold);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .page-header h1 { font-size: 1.8rem; }
+    .entry-card { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-name">Nicholas Jayner, Physical Education</a>
+    <ul class="nav-links">
+      <li><a href="index.html#bio">About</a></li>
+      <li><a href="index.html#philosophy">Philosophy</a></li>
+      <li><a href="index.html#domains">Portfolio</a></li>
+      <li><a href="index.html#lessonplan">Lesson Plan</a></li>
+      <li><a href="index.html#resume">Resume</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-header">
+  <p class="section-label">Danielson Framework</p>
+  <h1>Professional Portfolio</h1>
+</div>
+
+<div class="content">
+  <a href="index.html" class="back-link">← Back to Home</a>
+
+  <!-- DOMAIN 1 -->
+  <div class="domain-section">
+    <div class="domain-heading">
+      <span class="domain-badge">Domain 1</span>
+      <h2>Planning and Preparation</h2>
+    </div>
+
+    <div class="entry-card">
+      <p>When planning my lessons, I start off by making sure I have a fully fledged out plan of what units will take place when, as well as how long they will last. This allows me to make sure I teach my students everything they will need to know for the units, as well as knowing what they will be assessed on. This plan allows me to make my assessments first, which are based on specific outcomes from ShapeMD, in turn allowing me to ensure that every lesson will be relevant to what the students will be assessed on. In these lessons, I ensure that every task is reflecting some aspect of the outcome that the lesson is based on. I also make sure I am aware of the different IEPs/504s in my classes to make sure every student gets the education they deserve. Lessons also will include different aspects of different cultures, like different sports from different parts of the world, to make sure all students feel included and seen. After each lesson, I reflect on how well the students responded to the style of teaching I used, how much they enjoyed the lesson, and if they are ready to advance to what I have planned for the next lesson. If not, changes will be made to the next lesson plan to help them get more practice.</p>
+    </div>
+  </div>
+
+  <!-- DOMAIN 2 -->
+  <div class="domain-section">
+    <div class="domain-heading">
+      <span class="domain-badge">Domain 2</span>
+      <h2>Classroom Environment</h2>
+    </div>
+
+    <div class="entry-card">
+      <p>I ensure that I am using language appropriate for the age of students I am working with. I ensure that students treat each other with respect and are inclusive to all of their peers. When teaching, I emphasize that the only important part of PE is improvement from where the student started. Speed, accuracy, distance or anything quantitative is secondary to self improvement in the form or technique of the task. I will also explain why it is important to learn what we are learning. Placing emphasis on the fact that PE is first about learning and staying safe. Everything else is a secondary priority. Where students are meant to be both during tasks and in between tasks is something that will be covered in the very beginning of the school year, along with all of the other safety rules like start/stop signals and entry and exit procedures. Before every lesson and task, students will be directly told what to do with what equipment, and when to do so. If and when there are volunteers or paraeducators in my classroom, I will make sure they know the plan for the day as far in advance as possible to allow time to prepare if they need. They will also be informed of what I would need their help with ahead of time, to see if they are comfortable with doing so, and see if any changes need to be made. Students will always be told what is expected of them. If they do not do what is expected, and are misbehaving, the issue will be dealt with in discrete ways, such as moving closer to the student when giving instruction or waiting for instruction to end to talk to them one on one, so as to not disrupt the flow of class. Materials will always be laid out before class starts. I will use the least amount of equipment as I can to teach the lesson to decrease clutter in the classroom making it safer for the students, as well as to reduce transition time by reusing equipment in different ways. The classroom layout will be taken into consideration, and worked around to keep all students safe.</p>
+    </div>
+  </div>
+
+  <!-- DOMAIN 3 -->
+  <div class="domain-section">
+    <div class="domain-heading">
+      <span class="domain-badge">Domain 3</span>
+      <h2>Instruction</h2>
+    </div>
+
+    <div class="entry-card">
+      <p>Expectations will be written out clearly in student friendly language on a whiteboard, projector, or whatever other method is available to me. I will also have directions for the lesson up in the same place, as well as task cards with the stations if there are any. Before every task, there will be verbal directions said to the class, as well as either teacher or student demonstrations. After each lesson I will ask students questions about success/challenges that they had with the lesson, and why they think that, as well as questions about the cues for the tasks. These questions can either happen as a whole class, in the groups they were working in or one on one questions. Lessons will be planned with more than enough activities ready in case the class does not need as much time with each task as previously thought. Reflection after the class will also help determine how the pacing would need to change for the next time the lesson is taught. Assessments will be planned and based on specific outcomes from ShapeMD before lessons are planned, ensuring that content in the lesson is designed with what the students will be assessed on in mind. After assessments are completed, students will be informed of how they did, what they can improve on, and how they improved from the last assessment. If a lesson is not going the way I envisioned, the students will quickly be brought in, and be instructed on how the lesson is going to be changed.</p>
+    </div>
+  </div>
+
+  <!-- DOMAIN 4 -->
+  <div class="domain-section">
+    <div class="domain-heading">
+      <span class="domain-badge">Domain 4</span>
+      <h2>Professional Responsibilities</h2>
+    </div>
+
+    <div class="entry-card">
+      <p>After every lesson, I will reflect on how it went, and what I could do next time to improve it. Every lesson will have some sort of way to monitor whether or not students complete tasks with a program like classroom dojo, or a clipboard with students names and objectives listed. A program like class dojo can also help keep track of non-instructional records like behaviors. Assessments will be either graded electronically, or results will be transferred and tracked online after the day is over. The record of results will allow me to track student progress. Before the school year starts, an email will be sent out to families with the schedule of units for the year, and what the students will need for class, such as appropriate shoes, and appropriate clothing for certain units like a gymnastics unit. If continuous issues arise in the class, students' parents will be contacted in accordance with county/school guidelines. Schools should have a close-knit group of staff members to ensure a positive environment which is beneficial to the students. I will also make sure to present in school activities and events, making the workload for the rest of the staff lighter, and ensuring the events go smoothly. Attending workshops and other events to stay up to date on current teaching methods and pedagogy is a high priority to me, as doing so lets the students receive the best education possible. I represent whatever organization with the same respect that I'd want someone else to represent me, so whatever regulations/rules an organization has, I follow those like they are my own morals. I make sure to act fairly and respectfully to everyone in and out of the school, and I make sure students' needs come before anything else.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  &copy; <span id="yr"></span> Nicholas Jayner &mdash; Physical Education Portfolio &mdash; Salisbury University
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

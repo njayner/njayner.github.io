@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson Plan – Underhand Throw & Catching | Nicholas Jayner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #6B1A2B;
+    --maroon-dark: #4A1020;
+    --gold: #C89B2A;
+    --gold-light: #E5BC55;
+    --gold-pale: #F7EFD5;
+    --white: #FFFFFF;
+    --off-white: #F9F7F3;
+    --text-dark: #1A1A1A;
+    --text-mid: #444444;
+    --text-light: #777777;
+    --border: #E2DDD5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--text-dark);
+    background: var(--off-white);
+    line-height: 1.7;
+  }
+
+  nav {
+    background: var(--maroon-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .page-header {
+    background: var(--maroon);
+    color: white;
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .page-header .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .page-header p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+    font-weight: 300;
+  }
+
+  .content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--maroon);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .back-link:hover { color: var(--gold); }
+
+  .meta-bar {
+    background: var(--gold-pale);
+    border: 1px solid var(--gold);
+    border-left: 5px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .meta-item strong {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    margin-bottom: 0.15rem;
+  }
+  .meta-item span {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+  }
+
+  .pdf-container {
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 2rem;
+  }
+  .pdf-container iframe {
+    width: 100%;
+    height: 800px;
+    border: none;
+    display: block;
+  }
+
+  .download-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+  }
+  .download-bar p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+  }
+  .btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-gold { background: var(--gold); color: var(--maroon-dark); }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  footer {
+    background: var(--maroon-dark);
+    border-top: 3px solid var(--gold);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .page-header h1 { font-size: 1.6rem; }
+    .pdf-container iframe { height: 500px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-name">Nicholas Jayner, Physical Education</a>
+    <ul class="nav-links">
+      <li><a href="index.html#bio">About</a></li>
+      <li><a href="index.html#philosophy">Philosophy</a></li>
+      <li><a href="index.html#domains">Portfolio</a></li>
+      <li><a href="index.html#resume">Resume</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-header">
+  <p class="section-label">Domain 1 &mdash; Planning & Preparation</p>
+  <h1>Lesson Plan: Underhand Throw & Catching</h1>
+  <p>Grades 3–5 &bull; Physical Education &bull; 60 Minutes</p>
+</div>
+
+<div class="content">
+  <a href="index.html" class="back-link">← Back to Home</a>
+
+  <div class="meta-bar" style="justify-content: center; text-align: center;">
+    <div class="meta-item">
+      <strong>Grade Level</strong>
+      <span>Grades 3–5</span>
+    </div>
+    <div class="meta-item">
+      <strong>Subject</strong>
+      <span>Physical Education</span>
+    </div>
+    <div class="meta-item">
+      <strong>Lesson Length</strong>
+      <span>60 Minutes</span>
+    </div>
+    <div class="meta-item">
+      <strong>Focus</strong>
+      <span>Underhand Throw & Catching</span>
+    </div>
+  </div>
+
+  <div class="pdf-container">
+    <iframe src="lesson_plan_1.pdf" title="Lesson Plan – Underhand Throw and Catching"></iframe>
+  </div>
+
+  <div class="download-bar">
+    <p>Having trouble viewing the PDF? Download it directly below.</p>
+    <a href="lesson_plan_1.pdf" download="Jayner_LessonPlan_UndHandThrow_Catching.pdf" class="btn btn-gold">Download PDF</a>
+  </div>
+</div>
+
+<footer>
+  &copy; <span id="yr"></span> Nicholas Jayner &mdash; Physical Education Portfolio &mdash; Salisbury University
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicholas Jayner | Physical Education Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #6B1A2B;
+    --maroon-dark: #4A1020;
+    --maroon-light: #8C2238;
+    --gold: #C89B2A;
+    --gold-light: #E5BC55;
+    --gold-pale: #F7EFD5;
+    --white: #FFFFFF;
+    --off-white: #F9F7F3;
+    --text-dark: #1A1A1A;
+    --text-mid: #444444;
+    --text-light: #777777;
+    --border: #E2DDD5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    color: var(--text-dark);
+    background: var(--off-white);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--maroon-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    background: var(--maroon);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--maroon-dark), var(--gold), var(--maroon-dark));
+  }
+  .hero-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    margin: 0 auto 1.5rem;
+    background: var(--maroon-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--gold-pale);
+    overflow: hidden;
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.01em;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--gold-light);
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.7rem 1.8rem;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--maroon-dark);
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.4);
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  /* SECTIONS */
+  section { padding: 4rem 2rem; }
+  section:nth-child(even) { background: var(--white); }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--maroon);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--gold-pale);
+  }
+
+  /* BIO */
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .bio-aside {
+    background: var(--gold-pale);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 1.5rem;
+  }
+  .bio-aside h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--maroon);
+    margin-bottom: 0.75rem;
+  }
+  .bio-aside ul {
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+  }
+  .bio-aside li {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(200,155,42,0.2);
+  }
+  .bio-aside li:last-child { border: none; }
+  .bio-aside li strong { color: var(--maroon); }
+  .bio-text p { margin-bottom: 1rem; color: var(--text-mid); font-size: 1rem; }
+
+  /* PHILOSOPHY */
+  .philosophy-card {
+    background: var(--maroon);
+    color: white;
+    border-radius: 4px;
+    padding: 2.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .philosophy-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    color: rgba(200,155,42,0.15);
+    position: absolute;
+    top: -2rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+  .philosophy-card p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.9);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+  }
+  .philosophy-card .attribution {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    font-style: normal;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  /* DANIELSON DOMAINS */
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .domain-card {
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--white);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .domain-card:hover {
+    box-shadow: 0 4px 20px rgba(107,26,43,0.12);
+    transform: translateY(-2px);
+  }
+  .domain-header {
+    background: var(--maroon);
+    padding: 1rem 1.25rem;
+    border-bottom: 3px solid var(--gold);
+  }
+  .domain-number {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.2rem;
+  }
+  .domain-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: white;
+    line-height: 1.3;
+  }
+  .domain-body {
+    padding: 1rem 1.25rem;
+  }
+  .domain-body p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+  }
+  .artifact-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* RESUME */
+  .resume-cta {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: var(--gold-pale);
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    padding: 2rem;
+    flex-wrap: wrap;
+  }
+  .resume-cta-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--maroon);
+    margin-bottom: 0.3rem;
+  }
+  .resume-cta-text p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .contact-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .contact-item .icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .contact-item strong {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    margin-bottom: 0.2rem;
+  }
+  .contact-item span { font-size: 0.9rem; color: var(--text-mid); }
+
+  /* FOOTER */
+  footer {
+    background: var(--maroon-dark);
+    border-top: 3px solid var(--gold);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* PLACEHOLDER BADGE */
+  .placeholder {
+    display: inline-block;
+    background: #FFF3CD;
+    color: #856404;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 680px) {
+    .bio-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .nav-links { display: none; }
+    .philosophy-card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-name">Nicholas Jayner, Physical Education</span>
+    <ul class="nav-links">
+      <li><a href="#bio">About</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#domains">Portfolio</a></li>
+      <li><a href="#lessonplan">Lesson Plan</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-photo">
+    <img src="headshot.png" alt="Nicholas Jayner">
+  </div>
+  <h1>Nicholas Jayner</h1>
+  <p class="hero-subtitle">Physical Education &bull; Salisbury University &bull; Class of 2027</p>
+  <p class="hero-tagline" style="color: #6B1A2B;">Designing PE experiences that go beyond the gym — developing the whole student.</p>
+  <div class="hero-actions">
+    <a href="#domains" class="btn btn-gold">View My Portfolio</a>
+    <a href="lesson_plan_1.html" class="btn btn-gold">Example Lesson Plan</a>
+    <a href="#resume" class="btn btn-gold">Download Resume</a>
+  </div>
+</section>
+
+<section id="bio">
+  <div class="section-inner">
+    <p class="section-label">Who I Am</p>
+    <h2>About Me</h2>
+    <div class="bio-grid">
+      <div class="bio-aside">
+        <h3>At a Glance</h3>
+        <ul>
+          <li><strong>University:</strong> Salisbury University</li>
+          <li><strong>Expected Graduation:</strong> 2027</li>
+          <li><strong>Hometown:</strong> North Potomac, Maryland</li>
+        </ul>
+      </div>
+      <div class="bio-text">
+        <p>I am someone who hopes to positively impact the lives of as many people as I can, and I think being a PE teacher is a perfect opportunity for me to do so. Starting in elementary school, I've always had PE teachers that made me feel welcome, safe, and comfortable in their classrooms, and that truly impacted me as a child. I want to be able to provide that same feeling for my future students.</p>
+        <p>PE is a space for students to learn and grow physical, social, and cognitive skills on their own with teacher guidance to ensure they are on the right path. In my classrooms I would prioritize keeping the environment positive in order to allow for students to feel comfortable making mistakes and learning in the process of making mistakes.</p>
+        <p>I have always tried to find other ways to positively impact people's lives outside of PE. Ever since I graduated high school, I've coached youth baseball teams ranging from 8u to high school teams. Other ways I've found to help those around me is by volunteering at the Little Sisters of the Poor retirement home in D.C. as a child, and being a lead counselor at Bullis Summer Programs.</p>
+        <p>My previous work experience of being a counselor and a coach have taught me how to appropriately interact with children of all ages in ways they understand and respond well to. It has also given me the opportunity to manage a large number of children at once, ensuring their safety above all else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="philosophy">
+  <div class="section-inner">
+    <p class="section-label">My Approach</p>
+    <h2>Teaching Philosophy</h2>
+    <div class="philosophy-card">
+      <p>
+        Physical education exists to give students the knowledge, skills, and experiences they need to live healthy, active lives long after they leave school. That means introducing a wide variety of sports and activities, teaching the science behind fitness, and — just as importantly — creating an environment so positive and welcoming that students feel safe stepping outside their comfort zones. If a student leaves the school system with even one activity they love enough to carry into adulthood, the PE program has succeeded.
+      </p>
+        <p style="margin-top: 1.25rem;">
+        The PE classroom is also uniquely positioned to develop the whole student. Active collaboration, peer feedback, problem-solving under pressure, and respectful competition are difficult to replicate in a traditional classroom — but they happen naturally in a well-designed gym. I believe it is the PE teacher's responsibility to intentionally design for those moments, building lessons centered not just on physical skills, but on communication, teamwork, and mutual respect.
+      </p>
+      <p class="attribution">— Nicholas Jayner</p>
+    </div>
+    <p style="margin-top:1.25rem;">
+      <a href="philosophy.html" style="font-size: 0.9rem; font-weight: 600; color: var(--maroon); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;">Read Full Philosophy Statement →</a>
+    </p>
+
+  </div>
+</section>
+
+<section id="domains">
+  <div class="section-inner">
+    <h2>Professional Portfolio</h2>
+    <p style="color: var(--text-mid); margin-bottom: 2rem; font-size: 0.95rem;">
+      My portfolio is organized according to the Danielson Framework for Teaching. Click any domain to learn more.
+    </p>
+    <div class="domains-grid" style="grid-template-columns: repeat(2, 1fr);">
+
+      <a href="portfolio.html" class="domain-card">
+        <div class="domain-header">
+          <p class="domain-number">Domain 1</p>
+          <p class="domain-title">Planning and Preparation</p>
+        </div>
+        <div class="domain-body">
+          <p>Demonstrating knowledge of content, pedagogy, students, and resources to design coherent, standards-aligned lessons.</p>
+        </div>
+      </a>
+
+      <a href="portfolio.html" class="domain-card">
+        <div class="domain-header">
+          <p class="domain-number">Domain 2</p>
+          <p class="domain-title">Classroom Environment</p>
+        </div>
+        <div class="domain-body">
+          <p>Creating an environment of respect, rapport, and safety that supports all learners in taking physical and intellectual risks.</p>
+        </div>
+      </a>
+
+      <a href="portfolio.html" class="domain-card">
+        <div class="domain-header">
+          <p class="domain-number">Domain 3</p>
+          <p class="domain-title">Instruction</p>
+        </div>
+        <div class="domain-body">
+          <p>Communicating clearly, using questioning and discussion techniques, and engaging students in meaningful learning experiences.</p>
+        </div>
+      </a>
+
+      <a href="portfolio.html" class="domain-card">
+        <div class="domain-header">
+          <p class="domain-number">Domain 4</p>
+          <p class="domain-title">Professional Responsibilities</p>
+        </div>
+        <div class="domain-body">
+          <p>Reflecting on teaching, maintaining records, communicating with families, and contributing to the school and profession.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="lessonplan">
+  <div class="section-inner">
+    <p class="section-label">Example Work</p>
+    <h2>Example Lesson Plan</h2>
+    <p style="color: var(--text-mid); margin-bottom: 1.5rem; font-size: 0.95rem;">
+      An example lesson plan focused on underhand throwing and catching for grades 3–5.
+    </p>
+    <a href="lesson_plan_1.html" class="btn btn-gold">View Lesson Plan</a>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="section-inner">
+    <p class="section-label">Experience & Qualifications</p>
+    <h2>Resume</h2>
+    <div class="resume-cta" style="display: inline-block;">
+      <div class="resume-cta-text">
+        <h3>Download My Resume</h3>
+        <a href="resume.pdf" download="Jayner_Nicholas-Resume.pdf" class="btn btn-gold" style="margin-top: 0.75rem; display: inline-block;">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Get in Touch</p>
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="icon">✉</span>
+        <strong>Email</strong>
+        <span>nicholas.jayner@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">🔗</span>
+        <strong>LinkedIn</strong>
+        <span>[Coming Soon]</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        <strong>Hometown</strong>
+        <span>North Potomac, Maryland</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; <span id="yr"></span> Nicholas Jayner &mdash; Physical Education Portfolio &mdash; Salisbury University
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
